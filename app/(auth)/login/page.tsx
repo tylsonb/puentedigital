@@ -28,7 +28,12 @@ export default function LoginPage() {
       .select("account_type")
       .eq("auth_user_id", data.user.id)
       .single();
-    router.push(profile?.account_type === "mentor" ? "/mentor/estado" : "/emprendedor/dashboard");
+    const next = new URLSearchParams(window.location.search).get("next");
+    if (next) {
+      router.push(next);
+    } else {
+      router.push(profile?.account_type === "mentor" ? "/mentor/estado" : "/emprendedor/dashboard");
+    }
     router.refresh();
   }
 

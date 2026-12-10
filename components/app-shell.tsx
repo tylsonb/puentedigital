@@ -7,12 +7,14 @@ import { createClient } from "@/lib/supabase/client";
 import type { User } from "@supabase/supabase-js";
 import {
   Building2,
+  CalendarClock,
   ClipboardCheck,
   GraduationCap,
   LayoutDashboard,
   LogOut,
   Menu,
   User as UserIcon,
+  Users,
   X,
 } from "lucide-react";
 
@@ -26,6 +28,8 @@ const allNav: Record<"emprendedor" | "mentor", NavItem[]> = {
   emprendedor: [
     { href: "/emprendedor/dashboard", label: "Dashboard", icon: LayoutDashboard },
     { href: "/emprendedor/diagnostico", label: "Diagnóstico", icon: ClipboardCheck },
+    { href: "/mentores", label: "Mentores", icon: Users },
+    { href: "/emprendedor/reservas", label: "Mis solicitudes", icon: CalendarClock },
     { href: "/emprendedor/empresa", label: "Mi empresa", icon: Building2 },
     { href: "/emprendedor/perfil", label: "Mi perfil", icon: UserIcon },
   ],
