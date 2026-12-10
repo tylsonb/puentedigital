@@ -31,35 +31,35 @@ export default function ProyectosPage() {
   const [expanded, setExpanded] = useState<string | null>(null);
   const [savingTask, setSavingTask] = useState<string | null>(null);
 
-  async function load() {
-    const supabase = createClient();
-    const { data: auth } = await supabase.auth.getUser();
-    if (!auth.user) return;
-    const { data: projs } = await supabase
-      .from("pd_projects")
-      .select("*")
-      .eq("owner_auth_id", auth.user.id)
-      .order("created_at", { ascending: false });
-    const list = (projs ?? []) as Project[];
-    if (!list.length) {
-      setProjects([]);
-      setLoading(false);
-      return;
-    }
-    const { data: tasks } = await supabase
-      .from("pd_project_tasks")
-      .select("*")
-      .in("project_id", list.map((p) => p.id))
-      .order("position");
-    setProjects(
-      list.map((p) => ({ ...p, tasks: ((tasks ?? []) as ProjectTask[]).filter((t) => t.project_id === p.id) }))
-    );
-    setLoading(false);
-  }
-
   useEffect(() => {
-    load();
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+    void (async () => {
+      const supabase = createClient();
+      const { data: auth } = await supabase.auth.getUser();
+      if (!auth.user) {
+        setLoading(false);
+        return;
+      }
+      const { data: projs } = await supabase
+        .from("pd_projects")
+        .select("*")
+        .eq("owner_auth_id", auth.user.id)
+        .order("created_at", { ascending: false });
+      const list = (projs ?? []) as Project[];
+      if (!list.length) {
+        setProjects([]);
+        setLoading(false);
+        return;
+      }
+      const { data: tasks } = await supabase
+        .from("pd_project_tasks")
+        .select("*")
+        .in("project_id", list.map((p) => p.id))
+        .order("position");
+      setProjects(
+        list.map((p) => ({ ...p, tasks: ((tasks ?? []) as ProjectTask[]).filter((t) => t.project_id === p.id) }))
+      );
+      setLoading(false);
+    })();
   }, []);
 
   async function toggleTask(project: ProjectWithTasks, task: ProjectTask) {

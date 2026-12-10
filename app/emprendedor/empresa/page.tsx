@@ -3,7 +3,6 @@
 import { useEffect, useState } from "react";
 import { createClient } from "@/lib/supabase/client";
 import { AppShell } from "@/components/app-shell";
-import type { Business } from "@/lib/types";
 
 const empty = { name: "", industry: "", description: "", city: "" };
 
