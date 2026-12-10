@@ -25,6 +25,7 @@ export interface NavItem {
 const allNav: Record<"emprendedor" | "mentor", NavItem[]> = {
   emprendedor: [
     { href: "/emprendedor/dashboard", label: "Dashboard", icon: LayoutDashboard },
+    { href: "/emprendedor/diagnostico", label: "Diagnóstico", icon: ClipboardCheck },
     { href: "/emprendedor/empresa", label: "Mi empresa", icon: Building2 },
     { href: "/emprendedor/perfil", label: "Mi perfil", icon: UserIcon },
   ],
