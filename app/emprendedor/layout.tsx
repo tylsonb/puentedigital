@@ -1,7 +1,12 @@
 "use client";
 
+import { Suspense } from "react";
 import { AppShell } from "@/components/app-shell";
 
 export default function EmprendedorLayout({ children }: { children: React.ReactNode }) {
-  return <AppShell role="emprendedor">{children}</AppShell>;
+  return (
+    <Suspense fallback={null}>
+      <AppShell role="emprendedor">{children}</AppShell>
+    </Suspense>
+  );
 }

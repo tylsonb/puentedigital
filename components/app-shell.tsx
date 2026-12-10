@@ -6,9 +6,11 @@ import { useEffect, useState } from "react";
 import { createClient } from "@/lib/supabase/client";
 import type { User } from "@supabase/supabase-js";
 import {
+  BookOpen,
   Building2,
   CalendarClock,
   ClipboardCheck,
+  FolderKanban,
   GraduationCap,
   LayoutDashboard,
   LogOut,
@@ -29,7 +31,10 @@ const allNav: Record<"emprendedor" | "mentor", NavItem[]> = {
     { href: "/emprendedor/dashboard", label: "Dashboard", icon: LayoutDashboard },
     { href: "/emprendedor/diagnostico", label: "Diagnóstico", icon: ClipboardCheck },
     { href: "/mentores", label: "Mentores", icon: Users },
+    { href: "/cursos", label: "Academia", icon: BookOpen },
+    { href: "/emprendedor/academia", label: "Mis cursos", icon: GraduationCap },
     { href: "/emprendedor/reservas", label: "Mis solicitudes", icon: CalendarClock },
+    { href: "/emprendedor/proyectos", label: "Proyectos", icon: FolderKanban },
     { href: "/emprendedor/empresa", label: "Mi empresa", icon: Building2 },
     { href: "/emprendedor/perfil", label: "Mi perfil", icon: UserIcon },
   ],
